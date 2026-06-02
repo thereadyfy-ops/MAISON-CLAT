@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Maison Éclat | Luxury Hair Atelier</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --charcoal: #1C1C1E;
+      --charcoal-light: #2B2B2D;
+      --off-white: #F5F0EB;
+      --gold: #C6A870;
+      --gold-hover: #D4AF37;
+      --rose: #B87B6A;
+      --text-light: #E5E0DA;
+      --text-dark: #2B2B2D;
+      --font-heading: 'Playfair Display', serif;
+      --font-accent: 'Cormorant Garamond', serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--charcoal);
+      color: var(--text-light);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .accent-font {
+      font-family: var(--font-accent);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 1rem 2.2rem;
+      border-radius: 0;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      background: var(--gold);
+      color: var(--charcoal);
+      border: 1px solid var(--gold);
+    }
+
+    .btn:hover {
+      background: var(--gold-hover);
+      border-color: var(--gold-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(198, 168, 112, 0.25);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(198, 168, 112, 0.1);
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(28, 28, 30, 0.92);
+      backdrop-filter: blur(20px);
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(198, 168, 112, 0.2);
+    }
+
+    .logo {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      letter-spacing: 4px;
+      color: var(--gold);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-family: var(--font-accent);
+      font-size: 1.1rem;
+      font-style: italic;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    /* Sticky Booking Button */
+    .sticky-book-btn {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--gold);
+      color: var(--charcoal);
+      border: none;
+      border-radius: 50px;
+      padding: 0.9rem 2rem;
+      font-family: var(--font-body);
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      box-shadow: 0 15px 35px rgba(198, 168, 112, 0.4);
+      cursor: pointer;
+      z-index: 999;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .sticky-book-btn:hover {
+      background: var(--gold-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 20px 40px rgba(212, 175, 55, 0.5);
+    }
+
+    /* Slide-out Booking Panel */
+    .booking-panel {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 100%;
+      max-width: 400px;
+      height: 100vh;
+      background: var(--charcoal);
+      box-shadow: -10px 0 40px rgba(0,0,0,0.5);
+      z-index: 1100;
+      transition: right 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+      padding: 2.5rem 2rem;
+      overflow-y: auto;
+      border-left: 1px solid var(--gold);
+    }
+
+    .booking-panel.active {
+      right: 0;
+    }
+
+    .booking-panel h3 {
+      color: var(--gold);
+      margin-bottom: 2rem;
+    }
+
+    .close-panel {
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 2rem;
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.8rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(198,168,112,0.3);
+      color: var(--text-light);
+      font-family: var(--font-body);
+    }
+
+    /* Hero */
+    .hero {
+      height: 100vh;
+      min-height: 700px;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1974&auto=format&fit=crop') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      position: relative;
+      margin-top: 0;
+    }
+
+    .hero-content {
+      max-width: 700px;
+      margin-left: 10%;
+      animation: fadeInUp 1s ease;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      color: #fff;
+      margin-bottom: 1.5rem;
+      line-height: 1.1;
+      text-shadow: 0 5px 20px rgba(0,0,0,0.6);
+    }
+
+    .hero .subheadline {
+      font-family: var(--font-accent);
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--text-light);
+      margin-bottom: 2.5rem;
+      max-width: 550px;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Social Proof Banner */
+    .social-proof {
+      background: var(--charcoal-light);
+      padding: 1.5rem 0;
+      border-top: 1px solid rgba(198,168,112,0.3);
+      border-bottom: 1px solid rgba(198,168,112,0.3);
+    }
+
+    .social-proof .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logos {
+      display: flex;
+      gap: 3rem;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 2px;
+      font-size: 0.9rem;
+    }
+
+    .rating-scroll {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--gold);
+    }
+
+    /* Why Choose Us */
+    .why-us {
+      background: var(--charcoal);
+      padding: 6rem 0;
+    }
+
+    .why-us .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .why-us-image {
+      background: url('https://images.unsplash.com/photo-1600948836101-f9ffda59d250?q=80&w=2036&auto=format&fit=crop') center/cover;
+      height: 500px;
+      border: 1px solid var(--gold);
+    }
+
+    .pillar {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .pillar-icon {
+      font-size: 2rem;
+      color: var(--gold);
+      min-width: 50px;
+    }
+
+    /* Services */
+    .services {
+      background: var(--charcoal-light);
+      padding: 6rem 0;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .service-card {
+      background: var(--off-white);
+      color: var(--text-dark);
+      padding: 2.5rem 2rem;
+      border: 1px solid var(--gold);
+      transition: all 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(198,168,112,0.2);
+    }
+
+    .service-card h3 {
+      color: var(--gold);
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Before/After Slider */
+    .gallery {
+      background: var(--charcoal);
+      padding: 6rem 0;
+    }
+
+    .ba-slider-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      margin: 2rem auto;
+      height: 500px;
+      overflow: hidden;
+    }
+
+    .img-before, .img-after {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .img-before {
+      background-image: url('https://images.unsplash.com/photo-1580618864180-f6d7d39b8ff6?q=80&w=2069&auto=format&fit=crop');
+    }
+
+    .img-after {
+      background-image: url('https://images.unsplash.com/photo-1605497788044-5a32c7078486?q=80&w=1974&auto=format&fit=crop');
+      clip-path: inset(0 50% 0 0);
+    }
+
+    .slider-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      background: var(--gold);
+      cursor: ew-resize;
+      z-index: 2;
+    }
+
+    .slider-handle::after {
+      content: '◀ ▶';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--gold);
+      color: var(--charcoal);
+      padding: 0.3rem 0.6rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+
+    input[type="range"].ba-slider {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 3;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      background: var(--off-white);
+      color: var(--text-dark);
+      padding: 6rem 0;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+
+    blockquote {
+      font-family: var(--font-accent);
+      font-style: italic;
+      font-size: 1.3rem;
+      line-height: 1.5;
+    }
+
+    /* Final CTA */
+    .final-cta {
+      background: var(--charcoal);
+      text-align: center;
+      padding: 6rem 0;
+    }
+
+    .footer {
+      background: var(--charcoal-light);
+      padding: 4rem 0 2rem;
+      border-top: 1px solid rgba(198,168,112,0.3);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+    }
+
+    /* Pop-up & Quiz Modals */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(5px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal {
+      background: var(--charcoal);
+      max-width: 500px;
+      width: 90%;
+      padding: 3rem;
+      border: 1px solid var(--gold);
+      position: relative;
+      text-align: center;
+    }
+
+    .modal h2 {
+      color: var(--gold);
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 6rem;
+      left: 2rem;
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .toast {
+      background: var(--charcoal-light);
+      border-left: 4px solid var(--gold);
+      padding: 1rem 1.5rem;
+      border-radius: 4px;
+      animation: slideIn 0.5s ease, fadeOut 0.5s 4.5s forwards;
+      font-size: 0.9rem;
+      max-width: 280px;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(-100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes fadeOut {
+      to { opacity: 0; transform: translateX(-20px); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mobile-menu-toggle { display: block; }
+      .hero h1 { font-size: 2.8rem; }
+      .why-us .container { grid-template-columns: 1fr; }
+      .why-us-image { height: 300px; }
+      .ba-slider-wrapper { height: 350px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">MAISON ÉCLAT</div>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#" onclick="openBookingPanel()">Book</a>
+    </div>
+    <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+  </nav>
+
+  <!-- Sticky Book Button -->
+  <button class="sticky-book-btn" onclick="openBookingPanel()">Book Your Seat</button>
+
+  <!-- Slide-out Booking Panel -->
+  <div class="booking-panel" id="bookingPanel">
+    <button class="close-panel" onclick="closeBookingPanel()">✕</button>
+    <h3>Reserve Your Transformation</h3>
+    <form id="bookingForm" onsubmit="submitBooking(event)">
+      <div class="form-group"><label>Full Name</label><input type="text" required></div>
+      <div class="form-group"><label>Email</label><input type="email" required></div>
+      <div class="form-group"><label>Service</label>
+        <select>
+          <option>Signature Cut</option><option>Balayage & Color</option><option>Restorative Ritual</option><option>Bridal Styling</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Preferred Date</label><input type="date" required></div>
+      <button type="submit" class="btn" style="width:100%">Confirm Reservation</button>
+    </form>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Transform More Than Your Hair.<br>Reveal Your Most Confident Self.</h1>
+      <p class="subheadline">An intimate, award-winning atelier where precision craft meets couture care. Sink into a sensory journey of bespoke cuts, alchemic color, and restorative rituals—designed solely around you.</p>
+      <a href="#" class="btn" onclick="openBookingPanel()">Book Your Transformation</a>
+      <a href="#services" class="btn btn-ghost" style="margin-left:1rem">Explore Our Craft</a>
+    </div>
+  </section>
+
+  <!-- Social Proof -->
+  <section class="social-proof">
+    <div class="container">
+      <div class="logos">
+        <span>VOGUE</span><span>ELLE</span><span>ALLURE</span><span>MARIE CLAIRE</span><span>NYT STYLE</span>
+      </div>
+      <div class="rating-scroll">
+        ★★★★★ 4.9/5 · 500+ Clients · Top Rated
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="why-us">
+    <div class="container">
+      <div>
+        <h2 style="color:var(--gold); font-size:2.5rem;">This Is Not a Haircut. This Is an Hour of Self-Reclamation.</h2>
+        <p style="margin:1.5rem 0 2rem;">In a world that rushes, we’ve built a sanctuary that slows time...</p>
+        <div class="pillar"><span class="pillar-icon">✧</span><div><h4>Masters, Not Just Stylists</h4><p>Advanced certifications in Parisian precision cutting and Italian color theory.</p></div></div>
+        <div class="pillar"><span class="pillar-icon">✧</span><div><h4>Bespoke Alchemy</h4><p>Every gloss, balayage, and tint is custom-blended in-house.</p></div></div>
+        <div class="pillar"><span class="pillar-icon">✧</span><div><h4>Couture-Grade Rituals</h4><p>Kérastase & Oribe products with proprietary scalp massage therapies.</p></div></div>
+      </div>
+      <div class="why-us-image"></div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services" id="services">
+    <div class="container">
+      <h2 style="color:var(--gold); text-align:center; font-size:2.5rem;">Signature Offerings, Curated for You</h2>
+      <div class="services-grid">
+        <div class="service-card"><h3>The Signature Cut</h3><p>Precision that reshapes your silhouette. Starting at $150.</p><a href="#" class="btn" style="margin-top:1rem" onclick="openBookingPanel()">Book Now →</a></div>
+        <div class="service-card"><h3>Couleur Couture</h3><p>Balayage & Color. Hand-painted, sun-simulating dimension. Starting at $250.</p><a href="#" class="btn" onclick="openBookingPanel()">Book Now →</a></div>
+        <div class="service-card"><h3>Restorative Crown Ritual</h3><p>Deep reparative therapy with Kérastase. Starting at $75.</p><a href="#" class="btn" onclick="openBookingPanel()">Book Now →</a></div>
+        <div class="service-card"><h3>Bridal & Event Styling</h3><p>Iconic moments, flawlessly realized. Starting at $200.</p><a href="#" class="btn" onclick="openBookingPanel()">Inquire Now →</a></div>
+      </div>
+      <div style="text-align:center; margin-top:2rem;">
+        <button class="btn btn-ghost" onclick="openQuiz()">Find Your Signature Shade Quiz</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Before/After Gallery -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <h2 style="color:var(--gold); text-align:center; font-size:2.5rem;">The Éclat Effect: Undeniable Artistry</h2>
+      <p style="text-align:center; margin-bottom:1rem;">Drag to witness the moment hair becomes a masterpiece.</p>
+      <div class="ba-slider-wrapper">
+        <div class="img-before"></div>
+        <div class="img-after" id="imgAfter"></div>
+        <div class="slider-handle" id="handle"></div>
+        <input type="range" min="0" max="100" value="50" class="ba-slider" id="baSlider">
+      </div>
+      <!-- Mock Instagram grid -->
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:3rem; max-width:500px; margin-left:auto; margin-right:auto;">
+        <div style="background:var(--charcoal-light); height:120px; display:flex; align-items:center; justify-content:center; color:var(--gold);">@MAISONECLAT</div>
+        <div style="background:var(--charcoal-light); height:120px;"></div>
+        <div style="background:var(--charcoal-light); height:120px;"></div>
+        <div style="background:var(--charcoal-light); height:120px;"></div>
+        <div style="background:var(--charcoal-light); height:120px;"></div>
+        <div style="background:var(--charcoal-light); height:120px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <div class="container">
+      <h2 style="text-align:center; color:var(--gold);">Whispers of Delight</h2>
+      <div class="testimonial-grid">
+        <div><blockquote>“I didn’t know hair could feel this weightless... An experience, not an appointment.”</blockquote><p>— Sophia L. ★★★★★</p></div>
+        <div><blockquote>“My balayage is a sun-kissed symphony... transcendent 15 minutes of pure peace.”</blockquote><p>— Isabella R. ★★★★★</p></div>
+        <div><blockquote>“My pre-boardroom secret weapon... preps my confidence more than any presentation.”</blockquote><p>— David C. ★★★★★</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="final-cta">
+    <h2 style="color:var(--gold); font-size:2.8rem;">You Are Ready for a Revelation.</h2>
+    <p style="margin:1.5rem 0;">Your hair is a canvas, and the artist is waiting. Reserve a complimentary consultation.</p>
+    <a href="#" class="btn" onclick="openBookingPanel()">Reserve Your Seat</a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div><h4 style="color:var(--gold)">Find Us</h4><p>118 Serenity Row, Suite 4B<br>New York, NY 10012</p></div>
+      <div><h4 style="color:var(--gold)">Hours</h4><p>Tue–Fri: 10am–7pm<br>Sat: 9am–5pm<br>Sun/Mon: Closed</p></div>
+      <div><h4 style="color:var(--gold)">Connect</h4><p>📞 (212) 555-0189<br>✉️ care@maisoneclat.com</p></div>
+      <div><h4 style="color:var(--gold)">Navigate</h4><p><a href="#" style="color:var(--gold)">Get Directions</a></p></div>
+    </div>
+  </footer>
+
+  <!-- Lead Magnet Pop-up -->
+  <div class="modal-overlay" id="leadPopup">
+    <div class="modal">
+      <button class="close-modal" onclick="closeLeadPopup()">✕</button>
+      <h2>Unlock a Complimentary Luxury Ritual</h2>
+      <p>Receive a Deep-Conditioning Ritual with your first Signature Cut or Color service.</p>
+      <form onsubmit="submitLead(event)" style="margin-top:2rem;">
+        <input type="email" placeholder="Your Email" required style="width:100%; padding:0.8rem; margin-bottom:1rem; background:#2B2B2D; border:1px solid var(--gold); color:white;">
+        <button class="btn" type="submit">Claim My Gift</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Quiz Modal -->
+  <div class="modal-overlay" id="quizModal">
+    <div class="modal" style="max-width:600px;">
+      <button class="close-modal" onclick="closeQuiz()">✕</button>
+      <div id="quizContent">
+        <h2>Find Your Signature Shade</h2>
+        <p>Question 1/4: What’s your hair spirit?</p>
+        <div id="quizOptions" style="display:flex; flex-direction:column; gap:1rem; margin:2rem 0;"></div>
+        <button class="btn" id="quizNext" onclick="nextQuestion()">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    // Mobile menu toggle
+    function toggleMobileMenu() {
+      const links = document.getElementById('navLinks');
+      links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    // Booking Panel
+    function openBookingPanel() {
+      document.getElementById('bookingPanel').classList.add('active');
+    }
+    function closeBookingPanel() {
+      document.getElementById('bookingPanel').classList.remove('active');
+    }
+    function submitBooking(e) {
+      e.preventDefault();
+      alert('Thank you! We will confirm your reservation shortly.');
+      closeBookingPanel();
+    }
+
+    // Lead Popup after 8 seconds & exit intent
+    setTimeout(() => {
+      if (!localStorage.getItem('popupClosed')) document.getElementById('leadPopup').classList.add('active');
+    }, 8000);
+    document.addEventListener('mouseleave', (e) => {
+      if (e.clientY < 10 && !localStorage.getItem('popupClosed')) document.getElementById('leadPopup').classList.add('active');
+    });
+    function closeLeadPopup() {
+      document.getElementById('leadPopup').classList.remove('active');
+      localStorage.setItem('popupClosed', 'true');
+    }
+    function submitLead(e) {
+      e.preventDefault();
+      alert('Your gift code has been sent!');
+      closeLeadPopup();
+    }
+
+    // Quiz Logic
+    const quizData = [
+      { question: "What’s your hair spirit?", options: ["Classic Bob", "Bohemian Wave", "Sleek Pony", "Edgy Crop"] },
+      { question: "Your perfect weekend?", options: ["Gallery hopping", "Beach lounging", "Rooftop cocktails", "Studio session"] },
+      { question: "Dream hair goal?", options: ["Effortless chic", "Sun-kissed glow", "Mirror shine", "Bold statement"] },
+      { question: "Favorite indulgence?", options: ["Spa day", "Fine dining", "Designer splurge", "Live music"] }
+    ];
+    let currentQ = 0;
+    function openQuiz() { document.getElementById('quizModal').classList.add('active'); renderQuiz(); }
+    function closeQuiz() { document.getElementById('quizModal').classList.remove('active'); currentQ=0; }
+    function renderQuiz() {
+      const q = quizData[currentQ];
+      document.getElementById('quizContent').innerHTML = `
+        <h2>Find Your Signature Shade</h2>
+        <p>Question ${currentQ+1}/4: ${q.question}</p>
+        <div style="display:flex;flex-direction:column;gap:1rem;margin:2rem 0;">${q.options.map((opt,i)=>`<button class="btn btn-ghost" onclick="selectAnswer('${opt}')">${opt}</button>`).join('')}</div>
+      `;
+    }
+    function selectAnswer(answer) {
+      if (currentQ < quizData.length-1) { currentQ++; renderQuiz(); }
+      else {
+        document.getElementById('quizContent').innerHTML = `
+          <h2>Your Signature Style: Couleur Couture Balayage</h2>
+          <p>Based on your answers, a hand-painted dimensional color will illuminate your look.</p>
+          <button class="btn" onclick="openBookingPanel();closeQuiz();">Book Your Service</button>
+        `;
+      }
+    }
+
+    // Before/After Slider
+    const slider = document.getElementById('baSlider');
+    const afterImg = document.getElementById('imgAfter');
+    slider.addEventListener('input', (e) => {
+      afterImg.style.clipPath = `inset(0 ${100 - e.target.value}% 0 0)`;
+    });
+
+    // Social Proof Toasts
+    const messages = [
+      "Victoria just booked The Restorative Crown Ritual.",
+      "James reserved a Signature Cut for today.",
+      "Sophia booked Couleur Couture Balayage.",
+      "Emma scheduled Bridal Styling consultation."
+    ];
+    function showRandomToast() {
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = messages[Math.floor(Math.random()*messages.length)];
+      document.getElementById('toastContainer').appendChild(toast);
+      setTimeout(() => toast.remove(), 5000);
+    }
+    setInterval(showRandomToast, 15000);
+    showRandomToast();
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href === "#" || !href) return;
+        e.preventDefault();
+        document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
